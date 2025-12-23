@@ -1,0 +1,44 @@
+{
+  "config": {
+    "name": "config_1_conservative",
+    "learning_rate": 0.0001,
+    "batch_size": 4,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "num_epochs": 5,
+    "warmup_ratio": 0.1,
+    "description": "保守策略 - 推薦先試"
+  },
+  "base_model": "Qwen/Qwen2-VL-2B-Instruct",
+  "training_samples": 10,
+  "lora_config": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.1,
+    "target_modules": [
+      "q_proj",
+      "v_proj",
+      "k_proj",
+      "o_proj"
+    ]
+  },
+  "training_history": {
+    "epoch_losses": [
+      14.834147453308105,
+      14.854090690612793,
+      14.60740884145101,
+      14.312389373779297,
+      14.041147232055664
+    ],
+    "learning_rates": [
+      0.0001,
+      9.874639560909117e-05,
+      9.504844339512095e-05,
+      8.90915741234015e-05,
+      8.117449009293668e-05
+    ],
+    "best_loss": 14.041147232055664
+  },
+  "trainable_params": "2.18M",
+  "trainable_percent": "0.10%"
+}

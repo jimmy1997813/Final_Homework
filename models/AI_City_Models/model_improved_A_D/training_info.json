@@ -1,0 +1,108 @@
+{
+  "experiment": {
+    "name": "方案 A + 方案 D",
+    "description": "片段提取優化 + 資料增強"
+  },
+  "improvements": {
+    "solution_A": {
+      "name": "片段提取優化",
+      "segments": [
+        "left",
+        "right",
+        "center",
+        "top",
+        "bottom"
+      ],
+      "num_segments": 5,
+      "use_classifier": true
+    },
+    "solution_D": {
+      "name": "資料增強",
+      "augment_per_image": 10,
+      "color_jitter": true,
+      "geometric": true,
+      "crop": true
+    }
+  },
+  "data_statistics": {
+    "original_images": 3,
+    "total_training_samples": 90,
+    "augmentation_factor": 6.0
+  },
+  "training_config": {
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "num_epochs": 20,
+    "warmup_ratio": 0.1,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.1,
+    "max_grad_norm": 1.0
+  },
+  "base_model": "Qwen/Qwen2-VL-2B-Instruct",
+  "lora_config": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.1,
+    "target_modules": [
+      "q_proj",
+      "v_proj",
+      "k_proj",
+      "o_proj"
+    ]
+  },
+  "training_history": {
+    "epoch_losses": [
+      17.231558481852215,
+      17.16722657945421,
+      16.989667256673176,
+      16.628850015004478,
+      15.956664244333902,
+      14.217389816708035,
+      9.97088893254598,
+      8.843564065297445,
+      8.121170632044475,
+      7.825789637035793,
+      7.673949988683065,
+      7.400887992646959,
+      7.200776778327095,
+      7.1166388352712,
+      7.062790075937907,
+      7.042856322394477,
+      7.0263974772559274,
+      7.0012780348459875,
+      6.996791500515408,
+      6.995204697714912
+    ],
+    "learning_rates": [
+      6.666666666666667e-06,
+      1.3333333333333333e-05,
+      2e-05,
+      2.6666666666666667e-05,
+      3.3333333333333335e-05,
+      4e-05,
+      4.666666666666667e-05,
+      5.333333333333333e-05,
+      6e-05,
+      6.666666666666667e-05,
+      7.333333333333333e-05,
+      8e-05,
+      8.666666666666667e-05,
+      9.333333333333334e-05,
+      0.0001,
+      9.998646205897309e-05,
+      9.994585556692624e-05,
+      9.987820251299122e-05,
+      9.978353953249022e-05,
+      9.966191788709716e-05
+    ],
+    "best_loss": 6.995204697714912,
+    "best_epoch": 20
+  },
+  "model_info": {
+    "trainable_params": "2.18M",
+    "trainable_percent": "0.10%",
+    "total_params": "2211.16M"
+  }
+}
